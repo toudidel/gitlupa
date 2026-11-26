@@ -13,10 +13,19 @@ npm start
 
 Aplikacja będzie dostępna pod adresem `http://localhost:4200/`.
 
+## Testy
+
+```bash
+npm test -- --no-watch
+```
+
+Testy są w [`src/app/app.spec.ts`](src/app/app.spec.ts). Sprawdzają wysłanie zapytania i wyświetlenie repozytorium oraz walidację pustego pola bez wysyłania requestu.
+
 ## Technologie
 
 - Angular 22 — standalone component i signals
 - TypeScript, Angular Reactive Forms i HttpClient
+- Vitest i jsdom do testów
 - GitHub REST API
 - CSS
 
@@ -32,6 +41,9 @@ Aplikacja będzie dostępna pod adresem `http://localhost:4200/`.
 | Podstawy wydajności | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html) | Filtrowana lista jest wyliczana przez `computed`, a `@for` śledzi elementy po unikalnym `repo.id`, co pozwala Angularowi ponownie używać elementów DOM. Aplikacja pobiera maksymalnie 100 repozytoriów na zapytanie. |
 | Dostępność | [`src/app/app.html`](src/app/app.html), [`src/app/app.css`](src/app/app.css) | Pole formularza ma widoczną etykietę powiązaną przez `for` i `id`. Sekcja wyników ma `aria-live`, a stany ładowania i błędu używają `role="status"` i `role="alert"`. Linki do repozytoriów otwierane w nowej karcie mają `rel="noopener noreferrer"`; fokus klawiatury jest widoczny dzięki `:focus-visible`. |
 | Responsywność | [`src/app/app.css`](src/app/app.css) | Kafelki repozytoriów są układane w dwóch kolumnach, a przy szerokości ekranu do 540 px przechodzą do jednej kolumny. Marginesy i nagłówek wyników również dostosowują się do wąskiego ekranu. |
+| Testy | [`src/app/app.spec.ts`](src/app/app.spec.ts), [`angular.json`](angular.json) | Vitest i Angular `TestBed` sprawdzają poprawne żądanie HTTP wraz z wyświetleniem wyniku oraz brak requestu dla pustej nazwy. |
+
+Projekt nie ma skonfigurowanego lintera. Nie implementuje też SSR/SSG.
 
 ## API
 
