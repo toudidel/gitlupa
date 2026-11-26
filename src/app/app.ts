@@ -3,14 +3,14 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
-type Repository = {
+interface Repository {
   id: number;
   name: string;
   description: string | null;
   html_url: string;
   stargazers_count: number;
   language: string | null;
-};
+}
 
 @Component({
   selector: 'app-root',

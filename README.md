@@ -2,10 +2,6 @@
 
 Aplikacja frontendowa do przeglądu publicznych repozytoriów GitHub. Wpisz login użytkownika lub organizacji, aby zobaczyć do 100 repozytoriów. Wyniki można filtrować po nazwie, opisie lub języku.
 
-## Demo
-
-https://toudidel.github.io/gitlupa/
-
 ## Uruchomienie
 
 Wymagany Node.js `^20.19.0`, `^22.12.0` albo `^24.0.0` oraz npm.
@@ -19,17 +15,28 @@ Aplikacja będzie dostępna pod adresem `http://localhost:4200/`.
 
 ## Testy
 
+Uruchom testy poleceniem:
+
 ```bash
 npm test -- --no-watch
 ```
 
-Testy są w [`src/app/app.spec.ts`](src/app/app.spec.ts). Sprawdzają wysłanie zapytania i wyświetlenie repozytorium oraz walidację pustego pola bez wysyłania requestu.
+Testy w [`src/app/app.spec.ts`](src/app/app.spec.ts) sprawdzają wysłanie zapytania i wyświetlenie repozytorium oraz walidację pustego pola bez requestu.
+
+## Linter
+
+Sprawdzenie kodu TypeScript i szablonów Angulara:
+
+```bash
+npm run lint
+```
 
 ## Technologie
 
 - Angular 22 — standalone component i signals
 - TypeScript, Angular Reactive Forms i HttpClient
 - Vitest i jsdom do testów
+- ESLint z angular-eslint
 - GitHub REST API
 - CSS
 
@@ -46,8 +53,9 @@ Testy są w [`src/app/app.spec.ts`](src/app/app.spec.ts). Sprawdzają wysłanie 
 | Dostępność | [`src/app/app.html`](src/app/app.html), [`src/app/app.css`](src/app/app.css) | Pole formularza ma widoczną etykietę powiązaną przez `for` i `id`. Sekcja wyników ma `aria-live`, a stany ładowania i błędu używają `role="status"` i `role="alert"`. Linki do repozytoriów otwierane w nowej karcie mają `rel="noopener noreferrer"`; fokus klawiatury jest widoczny dzięki `:focus-visible`. |
 | Responsywność | [`src/app/app.css`](src/app/app.css) | Kafelki repozytoriów są układane w dwóch kolumnach, a przy szerokości ekranu do 540 px przechodzą do jednej kolumny. Marginesy i nagłówek wyników również dostosowują się do wąskiego ekranu. |
 | Testy | [`src/app/app.spec.ts`](src/app/app.spec.ts), [`angular.json`](angular.json) | Vitest i Angular `TestBed` sprawdzają poprawne żądanie HTTP wraz z wyświetleniem wyniku oraz brak requestu dla pustej nazwy. |
+| Lintowanie | [`eslint.config.js`](eslint.config.js), [`package.json`](package.json) | `angular-eslint` sprawdza kod TypeScriptu i szablony HTML; uruchomienie: `npm run lint`. |
 
-Projekt nie ma skonfigurowanego lintera. Nie implementuje też SSR/SSG.
+Projekt nie implementuje SSR/SSG.
 
 ## API
 
