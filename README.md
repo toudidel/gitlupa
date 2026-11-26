@@ -2,6 +2,10 @@
 
 Aplikacja frontendowa do przeglądu publicznych repozytoriów GitHub. Wpisz login użytkownika lub organizacji, aby zobaczyć do 100 repozytoriów. Wyniki można filtrować po nazwie, opisie lub języku.
 
+## Demo
+
+https://toudidel.github.io/gitlupa/
+
 ## Uruchomienie
 
 Wymagany Node.js `^20.19.0`, `^22.12.0` albo `^24.0.0` oraz npm.
@@ -60,3 +64,4 @@ Projekt nie implementuje SSR/SSG.
 ## API
 
 Repozytoria pobierane są z endpointu `GET https://api.github.com/users/{username}/repos`. Zapytanie publiczne nie wymaga tokena GitHub, ale podlega limitowi API dla niezalogowanych użytkowników.
+
