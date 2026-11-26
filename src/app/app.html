@@ -1,0 +1,51 @@
+<main class="page">
+  <h1>Git<span>Lupa</span></h1>
+  <p>Wpisz nazwę użytkownika lub organizacji na GitHubie.</p>
+
+  <form (submit)="submit($event)" novalidate>
+    <label for="owner">Nazwa użytkownika</label>
+    <div class="search-row">
+      <input id="owner" type="text" [formControl]="owner" placeholder="np. microsoft" autocomplete="off" [attr.aria-invalid]="owner.invalid && owner.touched">
+      <button type="submit">{{ isLoading() ? 'Szukam…' : 'Szukaj' }}</button>
+    </div>
+    @if (owner.invalid && owner.touched) {
+      <small role="alert">Wpisz poprawną nazwę</small>
+    }
+  </form>
+
+  <div class="quick-picks">
+    <span>Przykłady:</span>
+    <button type="button" (click)="owner.setValue('toudidel'); search()">k.kozlowski</button>
+    <button type="button" (click)="owner.setValue('Fincon-Reply-Poland'); search()">fincon</button>
+    <button type="button" (click)="owner.setValue('angular'); search()">angular</button>
+    <button type="button" (click)="owner.setValue('java'); search()">java</button>
+  </div>
+
+  <section aria-labelledby="results-title" aria-live="polite">
+    <div class="results-heading">
+      <h2 id="results-title">{{ searchedOwner() ? 'Repozytoria: ' + searchedOwner() : 'Repozytoria' }}</h2>
+      @if (repositories().length) {
+        <input type="search" placeholder="Filtruj listę" [value]="filter()" (input)="filter.set($any($event.target).value)" aria-label="Filtruj repozytoria">
+      }
+    </div>
+
+    @if (isLoading()) {
+      <p role="status">Pobieram repozytoria użytkownika {{ searchedOwner() }}…</p>
+    } @else if (error()) {
+      <p role="alert">{{ error() }}</p>
+    } @else if (hasSearched() && visibleRepositories().length === 0) {
+      <p>{{ repositories().length ? 'Brak wyników dla tego filtra.' : 'Brak publicznych repozytoriów dla tego konta.' }}</p>
+    } @else {
+      <div class="repo-list">
+        @for (repo of visibleRepositories(); track repo.id) {
+          <article class="repo">
+            <a [href]="repo.html_url" target="_blank" rel="noopener noreferrer">{{ repo.name }}</a>
+            <p>{{ repo.description || 'Brak opisu.' }}</p>
+            <small>@if (repo.language) { {{ repo.language }} · } ★ {{ repo.stargazers_count }}</small>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>
+
