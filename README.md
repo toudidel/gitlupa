@@ -1,6 +1,6 @@
 # GitLupa
 
-Aplikacja frontendowa do przeglądu publicznych repozytoriów GitHub. Wpisz login użytkownika lub organizacji, aby zobaczyć do 100 repozytoriów. Możesz też filtrować wyniki po nazwie, opisie lub języku.
+Aplikacja frontendowa do przeglądu publicznych repozytoriów GitHub. Wpisz login użytkownika lub organizacji, aby zobaczyć do 100 repozytoriów. Wyniki można filtrować po nazwie, opisie lub języku.
 
 ## Uruchomienie
 
@@ -11,24 +11,28 @@ npm install
 npm start
 ```
 
-Aplikacja będzie dostępna pod adresem `http://localhost:4200/`
+Aplikacja będzie dostępna pod adresem `http://localhost:4200/`.
 
 ## Technologie
 
-- Angular 22 (standalone components, signals)
-- TypeScript i Angular Reactive Forms
-- Angular HttpClient oraz GitHub REST API
-- CSS, responsywny układ i podstawy dostępności
+- Angular 22 — standalone component i signals
+- TypeScript, Angular Reactive Forms i HttpClient
+- GitHub REST API
+- CSS
 
 ## Zagadnienia z Frontend Academy
 
-- Komponent aplikacji i kompozycja widoku z semantycznych elementów HTML
-- Stan interfejsu oparty o signals: ładowanie, błąd, wyniki i filtrowanie
-- Formularz wyszukiwania z walidacją nazwy użytkownika
-- Komunikacja z publicznym REST API, obsługa błędów i stanów pustych
-- Dostępność: etykiety, komunikaty dla czytników ekranu, widoczny fokus i ograniczenie animacji przy `prefers-reduced-motion`
-- Responsywność oraz podstawowe praktyki bezpieczeństwa linków otwieranych w nowej karcie
+| Zagadnienie | Gdzie | Jak zostało wykorzystane |
+| --- | --- | --- |
+| Komponenty i kompozycja widoku | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html) | Aplikacja ma jeden standalone komponent `App`, który składa widok z semantycznych elementów HTML (`main`, `form`, `section`, `article`). Szablon używa wbudowanych bloków Angulara `@if` i `@for`. Nie wydzielałem osobnych komponentów dla kafelka repozytorium. |
+| Zarządzanie stanem | [`src/app/app.ts`](src/app/app.ts) | Signals `repositories`, `isLoading`, `error`, `searchedOwner`, `filter` i `hasSearched` przechowują stan widoku. `computed` wylicza `visibleRepositories` na podstawie listy i filtra. Numer zapytania sprawia, że odpowiedź ze starszego requestu nie nadpisze nowszych wyników. |
+| Formularze i walidacja | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html) | Login jest kontrolowany przez `FormControl` z `Validators.required`. Metoda `search()` usuwa skrajne spacje i sprawdza, czy nazwa zawiera tylko litery, cyfry lub łączniki. Formularz można wysłać przyciskiem lub klawiszem Enter; przykładowe przyciski ustawiają login i wywołują tę samą metodę. |
+| Komunikacja z API | [`src/app/app.config.ts`](src/app/app.config.ts), [`src/app/app.ts`](src/app/app.ts) | `provideHttpClient()` udostępnia `HttpClient`. Metoda `search()` wywołuje `GET https://api.github.com/users/{login}/repos` z sortowaniem po aktualizacji i limitem 100 wyników. Widok pokazuje stan ładowania, obsługuje błędy 404 i 403, inne błędy połączenia oraz pustą listę. |
+| Renderowanie po stronie klienta (CSR) | [`src/main.ts`](src/main.ts) | `bootstrapApplication()` uruchamia aplikację w przeglądarce. Projekt nie korzysta z SSR ani SSG. |
+| Podstawy wydajności | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html) | Filtrowana lista jest wyliczana przez `computed`, a `@for` śledzi elementy po unikalnym `repo.id`, co pozwala Angularowi ponownie używać elementów DOM. Aplikacja pobiera maksymalnie 100 repozytoriów na zapytanie. |
+| Dostępność | [`src/app/app.html`](src/app/app.html), [`src/app/app.css`](src/app/app.css) | Pole formularza ma widoczną etykietę powiązaną przez `for` i `id`. Sekcja wyników ma `aria-live`, a stany ładowania i błędu używają `role="status"` i `role="alert"`. Linki do repozytoriów otwierane w nowej karcie mają `rel="noopener noreferrer"`; fokus klawiatury jest widoczny dzięki `:focus-visible`. |
+| Responsywność | [`src/app/app.css`](src/app/app.css) | Kafelki repozytoriów są układane w dwóch kolumnach, a przy szerokości ekranu do 540 px przechodzą do jednej kolumny. Marginesy i nagłówek wyników również dostosowują się do wąskiego ekranu. |
 
 ## API
 
-Repozytoria pobierane są z endpointu `GET https://api.github.com/users/{username}/repos`
+Repozytoria pobierane są z endpointu `GET https://api.github.com/users/{username}/repos`. Zapytanie publiczne nie wymaga tokena GitHub, ale podlega limitowi API dla niezalogowanych użytkowników.
