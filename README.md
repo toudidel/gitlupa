@@ -48,7 +48,7 @@ npm run lint
 
 | Zagadnienie | Gdzie | Jak zostało wykorzystane |
 | --- | --- | --- |
-| Komponenty i kompozycja widoku | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html) | Aplikacja ma jeden standalone komponent `App`, który składa widok z semantycznych elementów HTML (`main`, `form`, `section`, `article`). Szablon używa wbudowanych bloków Angulara `@if` i `@for`. Nie wydzielałem osobnych komponentów dla kafelka repozytorium. |
+| Komponenty i kompozycja widoku | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html), [`src/app/repository-card/`](src/app/repository-card/) | Standalone komponent `App` obsługuje wyszukiwanie i przekazuje każde repozytorium przez `@Input` do osobnego `RepositoryCard`. Lista używa `@for`, a komponent kafelka ma własny szablon i style. |
 | Zarządzanie stanem | [`src/app/app.ts`](src/app/app.ts) | Signals `repositories`, `isLoading`, `error`, `searchedOwner`, `filter` i `hasSearched` przechowują stan widoku. `computed` wylicza `visibleRepositories` na podstawie listy i filtra. Numer zapytania sprawia, że odpowiedź ze starszego requestu nie nadpisze nowszych wyników. |
 | Formularze i walidacja | [`src/app/app.ts`](src/app/app.ts), [`src/app/app.html`](src/app/app.html) | Login jest kontrolowany przez `FormControl` z `Validators.required`. Metoda `search()` usuwa skrajne spacje i sprawdza, czy nazwa zawiera tylko litery, cyfry lub łączniki. Formularz można wysłać przyciskiem lub klawiszem Enter; przykładowe przyciski ustawiają login i wywołują tę samą metodę. |
 | Komunikacja z API | [`src/app/app.config.ts`](src/app/app.config.ts), [`src/app/app.ts`](src/app/app.ts) | `provideHttpClient()` udostępnia `HttpClient`. Metoda `search()` wywołuje `GET https://api.github.com/users/{login}/repos` z sortowaniem po aktualizacji i limitem 100 wyników. Widok pokazuje stan ładowania, obsługuje błędy 404 i 403, inne błędy połączenia oraz pustą listę. |
@@ -64,4 +64,5 @@ Projekt nie implementuje SSR/SSG.
 ## API
 
 Repozytoria pobierane są z endpointu `GET https://api.github.com/users/{username}/repos`. Zapytanie publiczne nie wymaga tokena GitHub, ale podlega limitowi API dla niezalogowanych użytkowników.
+
 

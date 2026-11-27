@@ -41,14 +41,11 @@
     } @else {
       <div class="repo-list">
         @for (repo of visibleRepositories(); track repo.id) {
-          <article class="repo">
-            <a [href]="repo.html_url" target="_blank" rel="noopener noreferrer">{{ repo.name }}</a>
-            <p>{{ repo.description || 'Brak opisu.' }}</p>
-            <small>@if (repo.language) { {{ repo.language }} · } ★ {{ repo.stargazers_count }}</small>
-          </article>
+          <app-repository-card [repository]="repo"></app-repository-card>
         }
       </div>
     }
   </section>
 </main>
+
 

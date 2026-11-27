@@ -1,0 +1,5 @@
+<article class="repo">
+  <a [href]="repository.html_url" target="_blank" rel="noopener noreferrer">{{ repository.name }}</a>
+  <p>{{ repository.description || 'Brak opisu.' }}</p>
+  <small>@if (repository.language) { {{ repository.language }} · } ★ {{ repository.stargazers_count }}</small>
+</article>

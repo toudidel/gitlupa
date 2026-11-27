@@ -2,19 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs';
-
-interface Repository {
-  id: number;
-  name: string;
-  description: string | null;
-  html_url: string;
-  stargazers_count: number;
-  language: string | null;
-}
+import { RepositoryCard } from './repository-card/repository-card';
+import type { Repository } from './repository';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RepositoryCard],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -83,3 +76,4 @@ export class App {
       });
   }
 }
+
